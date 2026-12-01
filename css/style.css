@@ -1,0 +1,609 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #0b2e16;
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+.container {
+    max-width: 1200px;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Cabecalho e placar */
+.cabecalho {
+    background-color: #07200f;
+    border: 2px solid #c29b38;
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cabecalho h1 {
+    font-size: 1.3rem;
+    color: #f5d16c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.placar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dupla {
+    background-color: #10381d;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+.dupla-1 {
+    border-left: 4px solid #2ecc71;
+}
+
+.dupla-2 {
+    border-left: 4px solid #e67e22;
+}
+
+.dupla-nome {
+    display: block;
+    font-weight: bold;
+    color: #dce4de;
+    font-size: 0.75rem;
+}
+
+.dupla-dados {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    margin-top: 2px;
+}
+
+.dupla-dados strong {
+    font-size: 1.1rem;
+    color: #f1c40f;
+}
+
+.trunfo-box {
+    background-color: #0d2614;
+    border: 1px solid #c29b38;
+    border-radius: 8px;
+    padding: 4px 12px;
+    text-align: center;
+    min-width: 130px;
+}
+
+.trunfo-box small {
+    font-size: 0.65rem;
+    color: #f5d16c;
+    font-weight: bold;
+}
+
+.trunfo-valor {
+    font-size: 0.95rem;
+    font-weight: bold;
+    margin: 2px 0;
+}
+
+.multiplicador {
+    display: inline-block;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: #1f4f2d;
+}
+
+.multiplicador.batida {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+/* Mesa principal */
+.mesa {
+    flex: 1;
+    background-color: #14632e;
+    border: 6px solid #4a2c15;
+    border-radius: 16px;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 120px 1fr 120px;
+    grid-template-areas:
+        ".        topo     ."
+        "esquerda centro   direita"
+        ".        baixo    .";
+    padding: 10px;
+    gap: 6px;
+    position: relative;
+    min-height: 0;
+}
+
+.jogador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.jogador-topo { grid-area: topo; }
+.jogador-esquerda { grid-area: esquerda; }
+.jogador-direita { grid-area: direita; }
+.jogador-baixo { grid-area: baixo; }
+
+.info-jogador {
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-jogador.ativo {
+    border-color: #f1c40f;
+    background-color: #2f4212;
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.6);
+}
+
+.timer-jogador {
+    display: none;
+    background-color: #1a1a1a;
+    color: #f1c40f;
+    border: 1px solid #f1c40f;
+    border-radius: 10px;
+    padding: 1px 6px;
+    font-size: 0.72rem;
+    font-weight: bold;
+}
+
+.timer-jogador.ativo {
+    display: inline-block;
+}
+
+.timer-jogador.alerta {
+    background-color: #c0392b;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Centro da mesa */
+.centro-mesa {
+    grid-area: centro;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 8px;
+}
+
+.monte-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.monte {
+    width: 58px;
+    height: 84px;
+    background-color: #6b1414;
+    border: 2px solid #e0be68;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    box-shadow: 3px 3px 0 #3f0a0a;
+}
+
+.monte span {
+    font-size: 1.1rem;
+}
+
+.monte small {
+    font-size: 0.65rem;
+}
+
+.carta-trunfo-mesa {
+    width: 58px;
+    height: 84px;
+    border: 1px dashed rgba(245, 209, 108, 0.5);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: #f5d16c;
+}
+
+.area-jogadas {
+    width: 240px;
+    height: 165px;
+    position: relative;
+}
+
+.posicao-mesa {
+    position: absolute;
+    width: 64px;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pos-baixo { bottom: 0; left: 50%; transform: translateX(-50%); }
+.pos-topo { top: 0; left: 50%; transform: translateX(-50%); }
+.pos-esquerda { left: 6px; top: 50%; transform: translateY(-50%); }
+.pos-direita { right: 6px; top: 50%; transform: translateY(-50%); }
+
+/* Cartas */
+.carta {
+    width: 68px;
+    height: 98px;
+    background-color: #ffffff;
+    color: #111111;
+    border: 1px solid #999999;
+    border-radius: 6px;
+    padding: 4px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.carta.jogavel {
+    cursor: pointer;
+}
+
+.carta.jogavel:hover {
+    transform: translateY(-10px);
+    border-color: #f1c40f;
+}
+
+.carta.bloqueada {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background-color: #e6e6e6;
+}
+
+.carta.bloqueada:hover {
+    transform: none;
+    border-color: #c0392b;
+}
+
+.carta.vencedora {
+    border: 3px solid #f1c40f;
+    box-shadow: 0 0 15px #f1c40f;
+}
+
+.naipe-copas,
+.naipe-ouros {
+    color: #c0392b;
+}
+
+.naipe-espadas,
+.naipe-paus {
+    color: #111111;
+}
+
+.carta-topo,
+.carta-base {
+    font-size: 0.85rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.carta-base {
+    transform: rotate(180deg);
+}
+
+.carta-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.5rem;
+}
+
+.carta-pontos {
+    position: absolute;
+    bottom: 3px;
+    left: 4px;
+    font-size: 0.6rem;
+    color: #555555;
+    font-weight: bold;
+}
+
+.carta-bloqueio-tag {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(192, 57, 43, 0.9);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+/* Verso das cartas dos oponentes */
+.carta-verso {
+    background-color: #781919;
+    border: 2px solid #e0be68;
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.08),
+        rgba(255, 255, 255, 0.08) 5px,
+        transparent 5px,
+        transparent 10px
+    );
+}
+
+.cartas-oponente {
+    display: flex;
+    justify-content: center;
+}
+
+.cartas-oponente .carta {
+    width: 42px;
+    height: 60px;
+    margin-right: -14px;
+}
+
+.cartas-vertical {
+    flex-direction: column;
+}
+
+.cartas-vertical .carta {
+    margin-right: 0;
+    margin-bottom: -34px;
+}
+
+.minha-mao {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    min-height: 104px;
+    padding: 4px 10px;
+    border-radius: 10px;
+}
+
+.minha-mao.minha-vez {
+    background-color: rgba(241, 196, 15, 0.14);
+    border: 1px dashed #f1c40f;
+}
+
+.aviso-vazio {
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+/* Paineis e botoes */
+.painel-inicio {
+    position: absolute;
+    background-color: #0b2413;
+    border: 2px solid #c29b38;
+    border-radius: 12px;
+    padding: 16px 22px;
+    text-align: center;
+    z-index: 20;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+}
+
+.painel-inicio h2 {
+    color: #f5d16c;
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.painel-inicio p {
+    font-size: 0.8rem;
+    color: #cccccc;
+    margin-bottom: 12px;
+}
+
+.botoes-inicio {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.btn small {
+    font-weight: normal;
+    font-size: 0.7rem;
+    margin-top: 2px;
+}
+
+.btn-cortar {
+    background-color: #d4a017;
+    color: #111111;
+}
+
+.btn-bater {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+.btn-troca {
+    background-color: #27ae60;
+    color: #ffffff;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+}
+
+.btn-reiniciar,
+.btn-fechar {
+    background-color: #27ae60;
+    color: #ffffff;
+    margin: 12px auto 0;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.aviso-jogo {
+    position: fixed;
+    top: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #102416;
+    border: 2px solid #f1c40f;
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: none;
+    z-index: 50;
+}
+
+.aviso-jogo.visivel {
+    display: block;
+}
+
+.rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #aaaaaa;
+}
+
+.btn-regras {
+    background: transparent;
+    color: #dddddd;
+    border: 1px solid #666666;
+    border-radius: 4px;
+    padding: 3px 10px;
+    cursor: pointer;
+}
+
+/* Modais */
+.modal-fundo {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-conteudo {
+    background-color: #102a18;
+    border: 2px solid #c29b38;
+    border-radius: 12px;
+    padding: 20px 24px;
+    max-width: 460px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-conteudo h2 {
+    color: #f5d16c;
+    margin-bottom: 10px;
+}
+
+.modal-regras {
+    max-width: 560px;
+    text-align: left;
+}
+
+.modal-regras h2 {
+    text-align: center;
+}
+
+.texto-regras p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    margin-bottom: 8px;
+}
+
+/* Animacoes simples */
+@keyframes surgir {
+    from { transform: scale(0.75); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.carta-animada {
+    animation: surgir 0.25s ease-out;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .cabecalho {
+        flex-direction: column;
+        padding: 6px;
+    }
+
+    .placar {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .mesa {
+        grid-template-columns: 75px 1fr 75px;
+        padding: 6px;
+    }
+
+    .carta {
+        width: 56px;
+        height: 82px;
+    }
+
+    .cartas-oponente .carta {
+        width: 34px;
+        height: 50px;
+    }
+
+    .area-jogadas {
+        width: 185px;
+        height: 135px;
+    }
+
+    .botoes-inicio {
+        flex-direction: column;
+    }
+}
